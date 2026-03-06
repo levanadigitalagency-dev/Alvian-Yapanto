@@ -76,7 +76,7 @@ export default function Contact() {
   );
 
   return (
-    <section id="contact" className="container mx-auto relative w-full py-10 px-5">
+    <section id="contact" className="relative w-full py-10 px-5">
 
       {/* Mobile Layout */}
       <div className="flex flex-col md:hidden gap-5">

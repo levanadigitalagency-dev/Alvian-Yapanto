@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function StatsPhilosophy() {
   return (
-    <section className="container mx-auto relative z-10 w-full py-10 px-5 overflow-hidden">
+    <section className="relative z-10 w-full py-10 px-5 overflow-hidden">
 
       {/* Mobile Layout */}
       <div className="flex flex-col md:hidden gap-5">

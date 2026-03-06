@@ -2,10 +2,10 @@ import Image from "next/image";
 
 export default function AboutMe() {
   return (
-    <section id="about" className="container mx-auto relative z-10 w-full py-10 px-5  overflow-hidden">
+    <section id="about" className="relative z-10 w-full py-10 px-5 overflow-hidden">
 
       {/* Mobile Layout: stacked */}
-      <div className="flex flex-col md:hidden gap-y-4">
+      <div className="flex flex-col md:hidden">
 
         {/* Image — right aligned, portrait, object-contain to avoid cropping */}
         <div className="relative w-full">

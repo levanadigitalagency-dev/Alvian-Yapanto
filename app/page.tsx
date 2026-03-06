@@ -10,7 +10,7 @@ import Footer from "./components/Footer";
 
 export default function PortfolioProfile() {
   return (
-    <main className="w-full flex flex-col md:px-20 ">
+    <main className="container mx-auto w-full flex flex-col">
       <Hero />
       <LogoMarquee />
       <AboutMe />

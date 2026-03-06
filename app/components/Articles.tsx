@@ -35,7 +35,7 @@ export default function Articles() {
 
   return (
     <>
-      <section id="blog" className="container mx-auto relative w-full py-10 px-5">
+      <section id="blog" className="relative w-full py-10 px-5">
 
         {/* Header row */}
         <div className="text-[#333333] flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
@@ -54,11 +54,11 @@ export default function Articles() {
           {ARTICLES.map((article) => (
             <div
               key={article.id}
-              className="group cursor-pointer flex flex-col items-start text-left"
+              className="group cursor-pointer flex flex-col items-start text-left bg-white rounded-2xl overflow-hidden"
               onClick={() => setSelectedArticle(article)}
             >
               {/* Image */}
-              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-zinc-200 mb-4">
+              <div className="relative w-full aspect-[4/3] mb-4">
                 <Image
                   src={article.image}
                   alt={article.title}
@@ -67,15 +67,18 @@ export default function Articles() {
                 />
               </div>
               {/* Content */}
-              <h3 className="text-lg font-semibold text-[#333333] mb-2.5 leading-snug group-hover:text-zinc-500 transition-colors">
-                {article.title}
-              </h3>
-              <p className="text-[#333333] text-sm md:text-base leading-relaxed mb-3.75 flex-grow">
-                {article.description}
-              </p>
-              <span className="text-[#333333] font-medium text-base">
-                {article.date}
-              </span>
+              <div className='px-5 py-5'>
+                <h3 className="text-lg font-semibold text-[#333333] mb-2.5 leading-snug group-hover:text-zinc-500 transition-colors">
+                  {article.title}
+                </h3>
+                <p className="text-[#333333] text-sm md:text-base leading-relaxed mb-3.75 flex-grow">
+                  {article.description}
+                </p>
+                <span className="text-[#333333] font-medium text-base">
+                  {article.date}
+                </span>
+              </div>
+
             </div>
           ))}
         </div>

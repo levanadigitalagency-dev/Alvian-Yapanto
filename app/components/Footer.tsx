@@ -14,7 +14,7 @@ const linkItem = (arrow: number, href: string, label: string, white = false) => 
 
 export default function Footer() {
   return (
-    <div className="container mx-auto w-full px-5 py-8 md:py-15">
+    <div className="w-full px-5 py-8 md:py-15">
 
       {/* Mobile Layout */}
       <div className="md:hidden">

@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function AcademicServices() {
   return (
-    <section id="works" className="container mx-auto relative w-full px-5 py-10">
+    <section id="works" className="relative w-full px-5 py-10">
 
       {/* Header row */}
       <div className="text-[#333333] flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">

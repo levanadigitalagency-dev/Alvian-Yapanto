@@ -2,7 +2,7 @@ import { Stethoscope } from "lucide-react";
 
 export default function LogoMarquee() {
   return (
-    <section className="container mx-auto relative z-10 w-full py-10 px-5 flex flex-col items-center justify-center">
+    <section className="relative z-10 w-full py-10 px-5 flex flex-col items-center justify-center">
       <h2 className="text-xl md:text-4xl font-semibold text-[#333333] mb-10">
         Trusted by
       </h2>
