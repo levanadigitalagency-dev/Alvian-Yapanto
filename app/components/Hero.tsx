@@ -5,7 +5,13 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Navbar from "./Navbar";
 
-export default function Hero() {
+export interface GeneralSettings {
+  site_name: string;
+  hero_bio: string;
+  cv_url: string;
+}
+
+export default function Hero({ general }: { general: GeneralSettings }) {
   return (
     <section
       id="home"
@@ -23,17 +29,16 @@ export default function Hero() {
       </div>
 
       {/* Navbar — overlay variant, sits on top of the hero image */}
-      <Navbar variant="overlay" />
+      <Navbar variant="overlay" siteName={general.site_name} />
 
       {/* Main Hero Content */}
       <main className="relative z-10 flex flex-col items-center justify-center text-center px-6 max-w-4xl mx-auto mt-0 md:mt-20">
         <h1 className="text-4xl sm:text-5xl md:text-[60px]/13 font-bold text-blue-50 mb-4 md:mb-5 tracking-tight leading-tight">
-          Alvian Yapanto
+          {general.site_name}
         </h1>
 
         <p className="text-[#f5f5f5] text-base mb-10 md:mb-7.5 max-w-3xl leading-relaxed md:px-0">
-          Medical graduate with strong academic performance, extensive research experience,
-          and active leadership roles in national and international medical communities.
+          {general.hero_bio}
         </p>
 
         {/* Action Buttons */}
@@ -50,7 +55,7 @@ export default function Hero() {
           </Link>
 
           {/* Download CV Button */}
-          <a href="/cv/alvian-yapanto-cv.pdf" download className="w-full sm:w-auto px-6 py-2.5 rounded-full border border-[#f5f5f5] text-white text-base font-medium hover:bg-white/10 transition-colors text-center">
+          <a href={general.cv_url} download className="w-full sm:w-auto px-6 py-2.5 rounded-full border border-[#f5f5f5] text-white text-base font-medium hover:bg-white/10 transition-colors text-center">
             Download CV
           </a>
 

@@ -3,9 +3,16 @@
 import { useState } from "react";
 import { ArrowRight, Github, Instagram, Linkedin, CheckCircle, Loader2, AlertCircle } from "lucide-react";
 
+export interface SocialLinks {
+  github: string;
+  instagram: string;
+  linkedin: string;
+  twitter: string;
+}
+
 type Status = "idle" | "loading" | "success" | "error";
 
-export default function Contact() {
+export default function Contact({ social }: { social: SocialLinks }) {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -59,18 +66,26 @@ export default function Contact() {
           </p>
           {/* Social Icons */}
           <div className="flex flex-row items-center gap-5">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition">
-              <Github size={22} strokeWidth={2} />
-            </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition">
-              <Instagram size={22} strokeWidth={2} />
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition">
-              <Linkedin size={22} strokeWidth={2} />
-            </a>
-            <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition font-bold text-base leading-none">
-              𝕏
-            </a>
+            {social.github && (
+              <a href={social.github} target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition">
+                <Github size={22} strokeWidth={2} />
+              </a>
+            )}
+            {social.instagram && (
+              <a href={social.instagram} target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition">
+                <Instagram size={22} strokeWidth={2} />
+              </a>
+            )}
+            {social.linkedin && (
+              <a href={social.linkedin} target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition">
+                <Linkedin size={22} strokeWidth={2} />
+              </a>
+            )}
+            {social.twitter && (
+              <a href={social.twitter} target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition font-bold text-base leading-none">
+                𝕏
+              </a>
+            )}
           </div>
         </div>
 
@@ -137,18 +152,26 @@ export default function Contact() {
           </p>
           {/* Social Icons */}
           <div className="flex flex-row items-center gap-5">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition">
-              <Github size={22} strokeWidth={2} />
-            </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition">
-              <Instagram size={22} strokeWidth={2} />
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition">
-              <Linkedin size={22} strokeWidth={2} />
-            </a>
-            <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition font-bold text-base leading-none">
-              𝕏
-            </a>
+            {social.github && (
+              <a href={social.github} target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition">
+                <Github size={22} strokeWidth={2} />
+              </a>
+            )}
+            {social.instagram && (
+              <a href={social.instagram} target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition">
+                <Instagram size={22} strokeWidth={2} />
+              </a>
+            )}
+            {social.linkedin && (
+              <a href={social.linkedin} target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition">
+                <Linkedin size={22} strokeWidth={2} />
+              </a>
+            )}
+            {social.twitter && (
+              <a href={social.twitter} target="_blank" rel="noopener noreferrer" className="text-[#333333] hover:text-zinc-500 transition font-bold text-base leading-none">
+                𝕏
+              </a>
+            )}
           </div>
         </div>
 

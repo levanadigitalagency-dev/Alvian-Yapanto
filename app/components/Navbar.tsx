@@ -10,16 +10,17 @@ interface NavbarProps {
    * "solid"   — normal flow, white background, dark text (for inner pages)
    */
   variant?: "overlay" | "solid";
+  siteName?: string;
 }
 
 const NAV_LINKS = [
   { label: "Home",  href: "/#home"   },
   { label: "About", href: "/#about"  },
   { label: "Works", href: "/#works"  },
-  { label: "Blog",  href: "/#blog"   },
+  { label: "Blog",  href: "/blog"    },
 ];
 
-export default function Navbar({ variant = "overlay" }: NavbarProps) {
+export default function Navbar({ variant = "overlay", siteName = "Alvian Yapanto" }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const isOverlay = variant === "overlay";
@@ -28,7 +29,7 @@ export default function Navbar({ variant = "overlay" }: NavbarProps) {
   const textColor   = isOverlay ? "text-[#f5f5f5]"  : "text-[#333333]";
   const borderColor = isOverlay ? "border-white/40"  : "border-[#333333]/20";
   const bgPill      = isOverlay ? "bg-transparent"   : "bg-white/90";
-  const backdropCls = isOverlay ? "backdrop-blur-[3px]" : "backdrop-blur-sm shadow-sm";
+  const backdropCls = isOverlay ? "" : "backdrop-blur-sm shadow-sm";
 
   /* ── positioning ── */
   const positionCls = isOverlay
@@ -43,7 +44,7 @@ export default function Navbar({ variant = "overlay" }: NavbarProps) {
 
         {/* Logo / Name */}
         <Link href="/" className={`${textColor} font-medium hover:opacity-80 transition-opacity`}>
-          Alvian Yapanto
+          {siteName}
         </Link>
 
         <div className="flex items-center gap-3 md:gap-6">
