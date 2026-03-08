@@ -11,6 +11,7 @@ interface NavbarProps {
    */
   variant?: "overlay" | "solid";
   siteName?: string;
+  containerClass?: string;
 }
 
 const NAV_LINKS = [
@@ -20,7 +21,11 @@ const NAV_LINKS = [
   { label: "Blog",  href: "/blog"    },
 ];
 
-export default function Navbar({ variant = "overlay", siteName = "Alvian Yapanto" }: NavbarProps) {
+export default function Navbar({
+  variant = "overlay",
+  siteName = "Alvian Yapanto",
+  containerClass = "max-w-[calc(100%-32px)] md:max-w-[calc(100%-40px)]",
+}: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const isOverlay = variant === "overlay";
@@ -37,7 +42,7 @@ export default function Navbar({ variant = "overlay", siteName = "Alvian Yapanto
     : "sticky top-4 left-0 right-0 z-50 px-5 md:px-8";
 
   return (
-    <header className={`${positionCls} w-full max-w-[calc(100%-32px)] md:max-w-[calc(100%-40px)] ${isOverlay ? "" : "mx-auto"} flex flex-col items-stretch`}>
+    <header className={`${positionCls} w-full ${containerClass} ${isOverlay ? "" : "mx-auto"} flex flex-col items-stretch`}>
 
       {/* ── Pill bar ── */}
       <div className={`flex items-center justify-between w-full px-4 md:pl-8 md:pr-4 py-2.5 md:py-3 border ${borderColor} ${backdropCls} ${bgPill} rounded-full`}>

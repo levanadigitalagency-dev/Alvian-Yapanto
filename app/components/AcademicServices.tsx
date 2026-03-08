@@ -16,7 +16,7 @@ export default function AcademicServices() {
   const { data } = readMarkdown<ServiceData>("services/services.md");
 
   return (
-    <section id="works" className="relative w-full px-5 py-10">
+    <section id="works" className="relative w-full px-4 py-10">
 
       {/* Header row */}
       <div className="text-[#333333] flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">

@@ -21,7 +21,7 @@ export default function Footer({ general, categories = [] }: { general: GeneralS
   const displayCategories = categories.slice(0, 4);
 
   return (
-    <div className="w-full px-5 py-8 md:py-15">
+    <div className="w-full py-8 px-4 md:py-15">
 
       {/* Mobile Layout */}
       <div className="md:hidden">

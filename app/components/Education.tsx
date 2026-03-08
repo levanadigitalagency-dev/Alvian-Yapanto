@@ -16,7 +16,7 @@ export default function Education() {
   const { items } = data;
 
   return (
-    <section className="relative w-full py-10 px-5">
+    <section className="relative w-full py-10 px-4">
       <h2 className="text-4xl md:text-5xl font-bold text-[#333333] mb-8">
         Education
       </h2>

@@ -12,11 +12,11 @@ export default function AboutMe() {
   const lines = data.heading_mobile.split("\\n");
 
   return (
-    <section id="about" className="relative z-10 w-full py-10 px-5 overflow-hidden">
+    <section id="about" className="relative z-10 w-full py-10 px-4 overflow-hidden">
 
       {/* Mobile Layout: stacked */}
       <div className="flex flex-col md:hidden">
-        <div className="relative w-full">
+        <div className="relative w-full mb-5">
           <Image
             src={data.image}
             alt="Alvian Yapanto"

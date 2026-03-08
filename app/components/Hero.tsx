@@ -23,7 +23,7 @@ export default function Hero({ general }: { general: GeneralSettings }) {
           src="/hero-image.png"
           alt="Stethoscope Background"
           fill
-          className="object-cover object-center pointer-events-none"
+          className="object-cover object-[65%_95%] md:object-center pointer-events-none"
           priority
         />
       </div>
@@ -46,7 +46,7 @@ export default function Hero({ general }: { general: GeneralSettings }) {
 
           {/* Explore My Work Button */}
           <Link href="#works" className="flex gap-x-2.5 items-center w-full p-1 sm:w-auto rounded-full bg-[#333333]">
-            <button className="flex-1 sm:flex-none bg-white text-gray-600 px-5 py-2.5 rounded-full text-lg font-semibold hover:bg-gray-100 transition-colors">
+            <button className="flex-1 sm:flex-none bg-white text-[#333333] px-5 py-2.5 rounded-full text-lg font-medium hover:bg-gray-100 transition-colors">
               Explore My Work
             </button>
             <button className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full bg-transparent text-white" aria-label="Explore My Work">

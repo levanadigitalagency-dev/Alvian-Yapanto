@@ -49,7 +49,7 @@ export default function Contact({ social }: { social: SocialLinks }) {
   const isLoading = status === "loading";
 
   return (
-    <section id="contact" className="relative w-full py-10 px-5">
+    <section id="contact" className="relative w-full py-10 px-4">
 
       {/* Mobile Layout */}
       <div className="flex flex-col md:hidden gap-5">

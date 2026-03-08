@@ -5,7 +5,7 @@ import { getAllArticles } from "@/lib/articles";
 export default function Articles() {
   const ARTICLES = getAllArticles().slice(0, 3);
   return (
-    <section id="blog" className="relative w-full py-10 px-5">
+    <section id="blog" className="relative w-full py-10 px-4">
 
       {/* Header row */}
       <div className="text-[#333333] flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">

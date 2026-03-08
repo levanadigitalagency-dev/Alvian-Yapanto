@@ -23,8 +23,8 @@ export default function ArticleDetailClient({
   const [tocOpen, setTocOpen] = useState(true);
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5]">
-      <div className="container mx-auto px-4 md:px-[80px]">
+    <div className="min-h-screen  bg-[#f5f5f5]">
+      <div className="container mx-auto px-4">
 
         {/* Breadcrumb */}
         <div className="py-6">
@@ -49,7 +49,7 @@ export default function ArticleDetailClient({
         </div>
 
         {/* Table of Contents */}
-        <div className="border border-[#e0e0e0] rounded-2xl mb-10 bg-white overflow-hidden">
+        <div className="border border-[#e0e0e0] rounded-2xl mb-10 overflow-hidden">
           <button
             onClick={() => setTocOpen(!tocOpen)}
             className="w-full flex items-center justify-between px-6 py-4 text-left"
@@ -101,7 +101,9 @@ export default function ArticleDetailClient({
           </section>
         )}
       </div>
-      <Footer general={general} categories={categories} />
+      <div className="md:px-13">
+        <Footer general={general} categories={categories} />
+      </div>
     </div>
   );
 }

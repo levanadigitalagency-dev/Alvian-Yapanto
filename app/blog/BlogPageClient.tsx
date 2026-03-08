@@ -44,7 +44,7 @@ export default function BlogPageClient({
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5]">
+    <div className="min-h-screen">
 
       {/* Hero Banner */}
       <div className="relative w-full overflow-hidden flex flex-col justify-end" style={{ minHeight: 360 }}>
@@ -52,20 +52,24 @@ export default function BlogPageClient({
           src="/hero-image.png"
           alt="Blog Hero"
           fill
-          className="object-cover object-center brightness-[0.35]"
+          className="object-cover object-center"
           priority
         />
-        <Navbar variant="overlay" siteName={general.site_name} />
-        <div className="relative z-10 container mx-auto px-4 md:px-[80px] pb-12 pt-32 md:pt-40 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <Navbar
+          variant="overlay"
+          siteName={general.site_name}
+          containerClass="container px-4"
+        />
+        <div className="relative z-10 container mx-auto px-4 pb-12 pt-32 md:pt-40 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <p className="text-white/70 font-semibold text-sm mb-2 uppercase tracking-widest">Blog</p>
-            <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight max-w-lg">
+            <p className="text-[#f5f5f5] font-bold text-[20px]/6.5 mb-2.5 tracking-widest">Blog</p>
+            <h1 className="text-3xl md:text-4xl font-semibold text-[#f5f5f5] leading-tight">
               Academic Journal<br />
               Notes on Medical Research, Writing,<br className="hidden md:block" />
               and Scientific Thinking
             </h1>
           </div>
-          <p className="text-white/70 text-base md:text-right max-w-xs leading-relaxed">
+          <p className="text-[#f5f5f5] text-base md:text-right max-w-sm leading-relaxed">
             A personal collection of written reflections on medical research, academic writing,
             research ethics, and scientific communication.
           </p>
@@ -73,13 +77,13 @@ export default function BlogPageClient({
       </div>
 
       {/* Main Content */}
-      <div className="container mx-auto px-4 md:px-[80px] py-10">
+      <div className="container mx-auto px-4  py-10">
         <div className="flex flex-col md:flex-row gap-8 md:gap-16">
 
           {/* Sidebar / Categories */}
           <aside className="md:w-52 shrink-0">
             <p className="font-bold text-[#333333] text-sm mb-4">Browse by Categories</p>
-            
+
             {/* Mobile: Horizontal scrollable pills */}
             <div className="md:hidden flex overflow-x-auto gap-3 pb-2 -mx-4 px-4 scrollbar-hide">
               {ALL_CATEGORIES.map((cat) => {
@@ -88,11 +92,10 @@ export default function BlogPageClient({
                   <button
                     key={cat}
                     onClick={() => handleCategory(cat)}
-                    className={`whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-semibold transition-colors ${
-                      isActive
-                        ? "bg-[#333333] text-white"
-                        : "bg-[#e5e7eb] text-[#4b5563] hover:bg-[#d1d5db]"
-                    }`}
+                    className={`whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-semibold transition-colors ${isActive
+                      ? "bg-[#333333] text-white"
+                      : "bg-[#e5e7eb] text-[#4b5563] hover:bg-[#d1d5db]"
+                      }`}
                   >
                     {cat}
                   </button>
@@ -108,9 +111,8 @@ export default function BlogPageClient({
                   <li key={cat}>
                     <button
                       onClick={() => handleCategory(cat)}
-                      className={`flex items-center gap-2 text-sm text-left transition-colors ${
-                        isActive ? "font-bold text-[#333333]" : "text-[#888] hover:text-[#333333]"
-                      }`}
+                      className={`flex items-center gap-2 text-sm text-left transition-colors ${isActive ? "font-bold text-[#333333]" : "text-[#888] hover:text-[#333333]"
+                        }`}
                     >
                       {isActive && <ArrowRight className="w-3.5 h-3.5 shrink-0" />}
                       {cat}
@@ -152,32 +154,36 @@ export default function BlogPageClient({
                 ))}
               </div>
             )}
-
-            {totalPages > 1 && (
-              <div className="mt-12 border-t border-[#e0e0e0] pt-6 flex items-center justify-between">
-                <button
-                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  disabled={currentPage === 1}
-                  className="flex items-center gap-2 text-sm font-medium text-[#333333] disabled:opacity-40 hover:opacity-70 transition border border-[#d0d0d0] px-4 py-2 rounded-full"
-                >
-                  <ArrowLeft className="w-4 h-4" /> Previous
-                </button>
-                <span className="text-sm text-[#555555]">Page {currentPage} of {totalPages}</span>
-                <button
-                  onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                  disabled={currentPage === totalPages}
-                  className="flex items-center gap-2 text-sm font-medium text-[#333333] disabled:opacity-40 hover:opacity-70 transition border border-[#d0d0d0] px-4 py-2 rounded-full"
-                >
-                  Next <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            )}
           </div>
 
         </div>
+
+        {/* Pagination - Full Width */}
+        <div className="mt-16 border-t border-[#e0e0e0] pt-8 flex items-center justify-between">
+          <button
+            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+            disabled={currentPage === 1}
+            className="flex items-center gap-2 text-sm font-medium text-[#333333] bg-white disabled:opacity-40 hover:opacity-80 transition border border-[#d0d0d0] px-4 md:px-5 py-2 md:py-2.5 rounded-lg"
+          >
+            <ArrowLeft className="w-4 h-4" /> Previous
+          </button>
+          <span className="text-sm text-[#555555] font-medium">Page {currentPage} of {totalPages}</span>
+          <button
+            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+            disabled={currentPage === totalPages}
+            className="flex items-center gap-2 text-sm font-medium text-[#333333] bg-white disabled:opacity-40 hover:opacity-80 transition border border-[#d0d0d0] px-4 md:px-5 py-2 md:py-2.5 rounded-lg"
+          >
+            Next <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
       </div>
 
-      <Footer general={general} categories={categories} />
+      <div className="md:px-13">
+        <Footer general={general} categories={categories} />
+      </div>
+
+
     </div>
   );
 }

@@ -20,7 +20,7 @@ export default function StatsPhilosophy() {
   const headingLines = heading.split("\\n");
 
   return (
-    <section className="relative z-10 w-full py-10 px-5 overflow-hidden">
+    <section className="relative z-10 w-full py-10 px-4 overflow-hidden">
 
       {/* Mobile Layout */}
       <div className="flex flex-col md:hidden gap-5">
